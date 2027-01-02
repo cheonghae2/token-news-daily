@@ -123,7 +123,8 @@ let body=''
 if(tab===0)body=daily(d)
 if(tab===2)body='<div class="index"><h1>지난 호</h1><p>복습 완료 '+data.filter(a=>state.done[a.date]).length+' / '+data.length+'호</p><button class="btn" onclick="review=!review;render()">'+(review?'전체 보기':'아직 복습하지 않은 글만 보기')+'</button>'+'<p><input id="search" type="search" aria-label="지난 호 검색" placeholder="날짜, 제목, 개념, 본문 검색" value="'+esc(query)+'" oninput="query=this.value;archive()"></p><div id="archive"></div></div>'
 if(tab===1||tab===3)body='<div class="index"><h1>'+(tab===3?'저장한 기사':'주제별 학습')+'</h1>'+(tab===3?'':'<div class="tabs">'+['전체',...topics].map((t,i)=>'<button onclick="selectTopic('+(i-1)+')" class="'+(topic===i-1?'on':'')+'">'+t+'</button>').join('')+'</div><h3>'+ (prompts[topic]||'지난 호에서 궁금한 개념을 찾아보세요.')+'</h3>')+'<input id="search" aria-label="기사 검색" type="search" placeholder="기사, 출처, 질문 검색" value="'+esc(query)+'" oninput="query=this.value;listing()"><div id="results"></div>'+note(tab===3?'saved':'study')+'</div>'
-$('main').innerHTML=top+body
+const featureLink='<a href="./naver-ai-factory.html" style="display:block;padding:13px 18px;margin:0 0 14px;border-left:3px solid #164fc9;background:#edf3ff;color:#102a43;font-weight:700"><span class="label">딜 메모 01　</span> 네이버의 2조 원 GPU 계약, 마지막 1년은 누가 채울까? ↗</a>'
+$('main').innerHTML=top+((tab===0&&idx===0)||tab===2?featureLink:'')+body
 if(tab===2)archive()
 let actions=$('.head .tools')
 if(actions){let clone=actions.cloneNode(true);clone.classList.add('mobile');$('main').append(clone)}
